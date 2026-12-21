@@ -10,11 +10,11 @@ import lombok.NoArgsConstructor;
 public class LinkAccountsRequestDTO {
 
     @NotBlank(message = "Discord ID cannot be blank.")
-    @Pattern(regexp = "^\\d{17,20}$", message = "Invalid Discord ID format.")
+    @Pattern(regexp = "^$|^\\d{17,20}$", message = "Invalid Discord ID format.")
     private String discordId;
 
 
     @NotBlank(message = "Steam Id cannot be blank.")
-    @Pattern(regexp = "^7656119\\d{10}$",message = "Invalid Steam ID format.")
+    @Pattern(regexp = "^$|^7656119\\d{10}$",message = "Invalid Steam ID format.")
     private String steamId64;
 }
