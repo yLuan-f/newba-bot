@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 
 public interface PlayerRepository extends JpaRepository<PlayerEntity, Long> {
+
     Optional<PlayerEntity> findBySteamId64(String steamId64);
     boolean existsBySteamId64(String steamId64);
 

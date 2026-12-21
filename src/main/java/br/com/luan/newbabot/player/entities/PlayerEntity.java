@@ -1,9 +1,13 @@
 package br.com.luan.newbabot.player.entities;
 
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "player")
+@Data
+@NoArgsConstructor
 public class PlayerEntity {
 
     @Id
