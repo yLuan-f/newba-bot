@@ -29,6 +29,8 @@ public class DiscordConfig {
             guild.updateCommands()
                     .addCommands(Commands.slash("ping", "Check if the bot is online!"))
                     .addCommands(Commands.slash("link", "Link Steam and Discord").addOption(OptionType.STRING, "steamid", "Your Steam Id", true))
+                    .addCommands(Commands.slash("profile", "Displays your linked SteamID64 and profile info"))
+
                     .queue();
         }
         return jda;
