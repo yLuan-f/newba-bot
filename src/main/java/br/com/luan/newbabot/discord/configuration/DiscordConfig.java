@@ -4,6 +4,7 @@ import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.hooks.ListenerAdapter;
+import net.dv8tion.jda.api.interactions.commands.OptionType;
 import net.dv8tion.jda.api.interactions.commands.build.Commands;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -27,6 +28,7 @@ public class DiscordConfig {
         if (guild != null) {
             guild.updateCommands()
                     .addCommands(Commands.slash("ping", "Check if the bot is online!"))
+                    .addCommands(Commands.slash("link", "Link Steam and Discord").addOption(OptionType.STRING, "steamid", "Your Steam Id", true))
                     .queue();
         }
         return jda;
