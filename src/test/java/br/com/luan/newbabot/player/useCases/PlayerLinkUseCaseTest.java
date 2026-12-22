@@ -1,4 +1,4 @@
-package br.com.luan.newbabot.player.servicies;
+package br.com.luan.newbabot.player.useCases;
 
 import br.com.luan.newbabot.player.dtos.LinkAccountsRequestDTO;
 import br.com.luan.newbabot.player.exceptions.DiscordPlayerExistsException;
@@ -13,13 +13,13 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(org.mockito.junit.jupiter.MockitoExtension.class)
-public class PlayerLinkServiceTest {
+public class PlayerLinkUseCaseTest {
 
     @Mock
     PlayerRepository playerRepository;
 
     @InjectMocks
-    PlayerLinkService playerLinkService;
+    PlayerLinkUseCase playerLinkUseCase;
 
     @Test
     public void must_throw_exception_when_discord_is_linked() {
@@ -30,7 +30,7 @@ public class PlayerLinkServiceTest {
         when(playerRepository.existsByDiscordId("98765432109876543")).thenReturn(true);
 
         assertThrows(DiscordPlayerExistsException.class, () ->
-                playerLinkService.linkPlayer(dto));
+                playerLinkUseCase.execute(dto));
     }
 
     @Test
@@ -42,7 +42,7 @@ public class PlayerLinkServiceTest {
         when(playerRepository.existsBySteamId64("76561190987654321")).thenReturn(true);
 
         assertThrows(SteamPlayerExistsException.class, () ->
-                playerLinkService.linkPlayer(dto));
+                playerLinkUseCase.execute(dto));
     }
 
     @Test
@@ -54,7 +54,7 @@ public class PlayerLinkServiceTest {
         dto.setDiscordId("98765432109876543");
         dto.setSteamId64("76561190987654321");
 
-        playerLinkService.linkPlayer(dto);
+        playerLinkUseCase.execute(dto);
         verify(playerRepository, times(1)).save(any());
 
 

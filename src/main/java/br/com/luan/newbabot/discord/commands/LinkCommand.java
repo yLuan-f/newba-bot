@@ -3,7 +3,7 @@ package br.com.luan.newbabot.discord.commands;
 import br.com.luan.newbabot.player.dtos.LinkAccountsRequestDTO;
 import br.com.luan.newbabot.player.exceptions.DiscordPlayerExistsException;
 import br.com.luan.newbabot.player.exceptions.SteamPlayerExistsException;
-import br.com.luan.newbabot.player.servicies.PlayerLinkService;
+import br.com.luan.newbabot.player.useCases.PlayerLinkUseCase;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
@@ -15,10 +15,10 @@ import java.util.stream.Collectors;
 @Component
 public class LinkCommand extends ListenerAdapter{
 
-    private final PlayerLinkService playerLinkService;
+    private final PlayerLinkUseCase playerLinkUseCase;
 
-    public LinkCommand(PlayerLinkService playerLinkService) {
-        this.playerLinkService = playerLinkService;
+    public LinkCommand(PlayerLinkUseCase playerLinkUseCase) {
+        this.playerLinkUseCase = playerLinkUseCase;
     }
 
     @Override
@@ -31,7 +31,7 @@ public class LinkCommand extends ListenerAdapter{
         dto.setSteamId64(steamId64);
 
         try {
-            playerLinkService.linkPlayer(dto);
+            playerLinkUseCase.execute(dto);
             event.reply("Registration completed").setEphemeral(true).queue();
         } catch (DiscordPlayerExistsException | SteamPlayerExistsException ex) {
             event.reply(ex.getMessage()).setEphemeral(true).queue();

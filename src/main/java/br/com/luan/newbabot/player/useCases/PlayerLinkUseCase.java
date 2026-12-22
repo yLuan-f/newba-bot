@@ -1,4 +1,4 @@
-package br.com.luan.newbabot.player.servicies;
+package br.com.luan.newbabot.player.useCases;
 
 import br.com.luan.newbabot.player.dtos.LinkAccountsRequestDTO;
 import br.com.luan.newbabot.player.entities.PlayerEntity;
@@ -12,14 +12,14 @@ import org.springframework.validation.annotation.Validated;
 
 @Service
 @Validated
-public class PlayerLinkService {
+public class PlayerLinkUseCase {
 
     private final PlayerRepository playerRepository;
 
-    public PlayerLinkService(PlayerRepository playerRepository) { this.playerRepository = playerRepository; }
+    public PlayerLinkUseCase(PlayerRepository playerRepository) { this.playerRepository = playerRepository; }
 
     @Transactional
-    public void linkPlayer(@Valid LinkAccountsRequestDTO requestDTO) {
+    public void execute(@Valid LinkAccountsRequestDTO requestDTO) {
         if (playerRepository.existsByDiscordId(requestDTO.getDiscordId())) {
             throw new DiscordPlayerExistsException("The Discord ID is already linked.");
         }
