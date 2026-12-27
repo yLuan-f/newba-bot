@@ -3,8 +3,6 @@ package br.com.luan.newbabot.player.stats.leetify;
 import br.com.luan.newbabot.player.stats.exceptions.StatsSourceUnavailableException;
 import br.com.luan.newbabot.player.stats.models.PlayerStats;
 import br.com.luan.newbabot.player.stats.providers.PlayerStatsProvider;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
