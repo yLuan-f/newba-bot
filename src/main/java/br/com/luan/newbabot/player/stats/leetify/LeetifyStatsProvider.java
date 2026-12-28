@@ -4,10 +4,12 @@ import br.com.luan.newbabot.player.stats.exceptions.StatsProfileNotFoundExceptio
 import br.com.luan.newbabot.player.stats.exceptions.StatsSourceUnavailableException;
 import br.com.luan.newbabot.player.stats.models.PlayerStats;
 import br.com.luan.newbabot.player.stats.providers.PlayerStatsProvider;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 
+@Slf4j
 @Component
 public class LeetifyStatsProvider implements PlayerStatsProvider{
 
@@ -29,6 +31,9 @@ public class LeetifyStatsProvider implements PlayerStatsProvider{
                         (req, res) -> { throw new StatsProfileNotFoundException("Profile not found."); })
                 .onStatus(s -> s.is5xxServerError() || s.value() == 429,
                         (req, res) -> { throw new StatsSourceUnavailableException("Source is not available now. Try again later."); })
+                .onStatus(s -> s.value() == 401,
+                        (req, res) -> { log.error("The API rejected the access key (401). Check LEETIFY_API_KEY.");
+                        throw new StatsSourceUnavailableException("Source unavailable."); })
                 .body(LeetifyResponse.class);
 
         if (profile == null) {

@@ -57,4 +57,14 @@ public class LeetifyStatsProviderTest {
 
         server.verify();
     }
+
+    @Test
+    void should_throw_unavailable_when_source_returns_401() {
+        server.expect(requestTo(FAKE_URL))
+                .andRespond(withStatus(HttpStatus.UNAUTHORIZED));
+
+        assertThrows(StatsSourceUnavailableException.class, () -> provider.getPlayerStats(FAKE_ID));
+
+        server.verify();
+    }
 }
