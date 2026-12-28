@@ -8,6 +8,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
+import java.net.SocketTimeoutException;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
@@ -65,6 +68,18 @@ public class LeetifyStatsProviderTest {
 
         assertThrows(StatsSourceUnavailableException.class, () -> provider.getPlayerStats(FAKE_ID));
 
+        server.verify();
+    }
+
+    @Test
+    void should_throw_unavailable_when_connection_fails() {
+        server.expect(requestTo(FAKE_URL))
+                .andRespond(withException(new SocketTimeoutException("Read timed out")));
+
+        StatsSourceUnavailableException erro = assertThrows(StatsSourceUnavailableException.class,
+                () -> provider.getPlayerStats(FAKE_ID));
+
+        assertNotNull(erro.getCause());
         server.verify();
     }
 }
