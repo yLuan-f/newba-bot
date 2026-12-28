@@ -1,5 +1,6 @@
 package br.com.luan.newbabot.player.stats.leetify;
 
+import br.com.luan.newbabot.player.stats.exceptions.StatsProfileNotFoundException;
 import br.com.luan.newbabot.player.stats.exceptions.StatsSourceUnavailableException;
 import br.com.luan.newbabot.player.stats.models.PlayerStats;
 import br.com.luan.newbabot.player.stats.providers.PlayerStatsProvider;
@@ -24,8 +25,11 @@ public class LeetifyStatsProvider implements PlayerStatsProvider{
         LeetifyResponse profile = client.get()
                 .uri(u -> u.path("/v3/profile").queryParam("steam64_id", steamId64).build())
                 .retrieve()
+                .onStatus(s -> s.value() == 404,
+                        (req, res) -> { throw new StatsProfileNotFoundException("Profile not found."); })
+                .onStatus(s -> s.is5xxServerError() || s.value() == 429,
+                        (req, res) -> { throw new StatsSourceUnavailableException("Source is not available now. Try again later."); })
                 .body(LeetifyResponse.class);
-
 
         if (profile == null) {
             throw  new StatsSourceUnavailableException("Empty response.");
