@@ -95,7 +95,7 @@ public class LeetifyStatsProviderTest {
     }
 
     @Test
-    void should_throw_success_when_connection() {
+    void should_emit_success_when_the_connection_is_successful() {
         String json = """
          {
            "ranks": { "leetify": -10 },
