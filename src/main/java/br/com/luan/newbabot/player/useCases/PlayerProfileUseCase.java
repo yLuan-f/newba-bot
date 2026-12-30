@@ -3,18 +3,27 @@ package br.com.luan.newbabot.player.useCases;
 import br.com.luan.newbabot.player.entities.PlayerEntity;
 import br.com.luan.newbabot.player.exceptions.UnlinkedPlayerException;
 import br.com.luan.newbabot.player.repositories.PlayerRepository;
+import br.com.luan.newbabot.player.stats.models.PlayerStats;
+import br.com.luan.newbabot.player.stats.providers.PlayerStatsProvider;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PlayerProfileUseCase {
 
-    private final PlayerRepository playerRepository;
+    private final PlayerStatsProvider provider;
 
-    public PlayerProfileUseCase(PlayerRepository playerRepository) { this.playerRepository = playerRepository; }
+    private final PlayerRepository repository;
 
-    public String execute(String discordId) {
-        PlayerEntity player = playerRepository.findByDiscordId(discordId)
+    public PlayerProfileUseCase(PlayerStatsProvider provider, PlayerRepository repository) {
+        this.provider = provider;
+        this.repository = repository; }
+
+    public PlayerStats execute(String discordId) {
+        PlayerEntity player = repository.findByDiscordId(discordId)
                 .orElseThrow(() -> new UnlinkedPlayerException("Player not registered. Type /link"));
-        return player.getSteamId64();
+
+        var steamId = player.getSteamId64();
+
+        return provider.getPlayerStats(steamId);
     }
 }
