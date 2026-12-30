@@ -3,6 +3,7 @@ package br.com.luan.newbabot.player.useCases;
 import br.com.luan.newbabot.player.entities.PlayerEntity;
 import br.com.luan.newbabot.player.exceptions.UnlinkedPlayerException;
 import br.com.luan.newbabot.player.repositories.PlayerRepository;
+import br.com.luan.newbabot.player.stats.providers.PlayerStatsProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -20,26 +21,32 @@ public class PlayerProfileUseCaseTest {
     @Mock
     PlayerRepository playerRepository;
 
+    @Mock
+    PlayerStatsProvider provider;
+
     @InjectMocks
     PlayerProfileUseCase playerProfile;
+
+    private static final String FAKE_STEAM_ID = "76561190000000000";
+    private static final String FAKE_DISCORD_ID = "98765432109876543";
 
     @Test
     public void should_return_steamId() {
         PlayerEntity player = new PlayerEntity();
-        player.setDiscordId("98765432109876543");
-        player.setSteamId64("76561190987654321");
+        player.setDiscordId(FAKE_DISCORD_ID);
+        player.setSteamId64(FAKE_STEAM_ID);
 
-        when(playerRepository.findByDiscordId("98765432109876543")).thenReturn(Optional.of(player));
+        when(playerRepository.findByDiscordId(FAKE_DISCORD_ID)).thenReturn(Optional.of(player));
 
-        var result = playerProfile.execute("98765432109876543");
+        var result = playerProfile.execute(FAKE_DISCORD_ID);
 
-        assertEquals("76561190987654321", result);
+        assertEquals(FAKE_STEAM_ID, result);
     }
 
     @Test
     public void must_throw_exception_when_discord_is_not_linked() {
-        when(playerRepository.findByDiscordId("98765432109876543")).thenReturn(Optional.empty());
+        when(playerRepository.findByDiscordId(FAKE_DISCORD_ID)).thenReturn(Optional.empty());
 
-        assertThrows(UnlinkedPlayerException.class, () -> playerProfile.execute("98765432109876543"));
+        assertThrows(UnlinkedPlayerException.class, () -> playerProfile.execute(FAKE_DISCORD_ID));
     }
 }
